@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Teloxa's Portfolio: &amp; Fullstack Developer</title>
+
+    <meta
+        name="description"
+        content="David Morales Teloxa's portfolio: web design, visual identity, UI/UX and development."
+    >
+
+    <!-- Open Graph metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="David Morales Teloxa | Fullstack Developer &amp; Web Designer">
+    <meta property="og:description" content="Digital experiences that connect brands with people.">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter metadata -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="David Morales Teloxa | Fullstack Developer &amp; Web Designer">
+    <meta name="twitter:description" content="Digital experiences that connect brands with people.">
+
+    <!-- External fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+    >
+
+    <style>
+        /* ========================================
+           1. CSS VARIABLES
+        ======================================== */
+
+        :root {
+            --bg: #f9f9fd;
+            --card: #fff;
+            --ink: #14123a;
+            --muted: #55536b;
+            --brand: #4f35d2;
+            --accent: #4f35d2;
+            --deep: #2b2062;
+            --line: #e4e2f0;
+
+            --s: 1rem;
+            --m: 2rem;
+            --l: 4rem;
+
+            --font: Inter, system-ui, sans-serif;
+        }
+
+        /* Dark theme variables */
+        .dark {
+            --bg: #100e22;
+            --card: #1b1836;
+            --ink: #f3f2ff;
+            --muted: #bbb8d4;
+            --accent: #a996ff;
+            --line: #322e55;
+        }
+
+
+        /* ========================================
+           2. GLOBAL RESET & BASE STYLES
+        ======================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        :focus-visible {
+            outline: 3px solid #9b85ff;
+            outline-offset: 3px;
+        }
+
+
+        /* ========================================
+           3. HEADER & NAVIGATION
+        ======================================== */
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--s);
+            padding: var(--s) 1.5rem;
+        }
+
+        .logo {
+            font-weight: 800;
+            margin-right: auto;
+        }
+
+        nav {
+            width: 100%;
+            order: 3;
+        }
+
+        nav ul {
+            display: grid;
+            gap: var(--s);
+        }
+
+        /* Navigation visibility controlled by JavaScript */
+        .js nav {
+            display: none;
+        }
+
+        .js nav.open {
+            display: block;
+        }
+
+        .btn,
+        button {
+            display: inline-block;
+            font: 600 .95rem var(--font);
+            padding: .75rem 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .primary {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+        }
+
+
+        /* ========================================
+           4. HERO SECTION
+        ======================================== */
+
+        .hero {
+            display: grid;
+        }
+
+        .portrait {
+            background: linear-gradient(160deg, #3a2c7d, #211850);
+            color: #fff;
+            padding: var(--l) var(--m);
+            display: grid;
+            justify-items: center;
+            gap: var(--m);
+        }
+
+        .portrait img {
+            width: min(100%, 24rem);
+            height: auto;
+            border-radius: 50%;
+            border: 2px solid #7860e8;
+            outline: 1px solid #6653b5;
+            outline-offset: 2rem;
+        }
+
+        blockquote {
+            max-width: 18rem;
+            margin-top: var(--m);
+        }
+
+        .intro {
+            padding: var(--l) 1.5rem;
+        }
+
+        .hello {
+            color: var(--accent);
+            font-weight: 900;
+        }
+
+        h1 {
+            font-size: clamp(4rem, 11vw, 7.5rem);
+            line-height: .95;
+            letter-spacing: -.04em;
+            margin: var(--s) 0;
+        }
+
+        h1 span {
+            display: block;
+            color: var(--accent);
+        }
+
+        .role {
+            font-size: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: var(--s);
+        }
+
+        .intro > p {
+            margin: var(--s) 0;
+            color: var(--muted);
+            max-width: 28rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--s);
+            margin: var(--m) 0;
+        }
+
+        .social {
+            display: grid;
+            gap: var(--s);
+        }
+
+        .social a {
+            display: flex;
+            gap: var(--s);
+            align-items: center;
+        }
+
+        .social span {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--card);
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .social small {
+            display: block;
+            color: var(--muted);
+        }
+
+
+        /* ========================================
+           5. CONTENT SECTIONS
+        ======================================== */
+
+        section {
+            scroll-margin-top: var(--s);
+        }
+
+        .block {
+            padding: var(--l) 1.5rem;
+            max-width: 72rem;
+            margin: auto;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: var(--m);
+        }
+
+        .grid {
+            display: grid;
+            gap: var(--m);
+        }
+
+        .grid article {
+            border-left: 1px solid var(--line);
+            padding-left: var(--s);
+        }
+
+        .grid span {
+            font-size: 1.75rem;
+            color: var(--accent);
+        }
+
+        .grid p,
+        .block > p {
+            color: var(--muted);
+        }
+
+
+        /* ========================================
+           6. CONTACT FORM
+        ======================================== */
+
+        form {
+            display: grid;
+            gap: .5rem;
+            max-width: 36rem;
+        }
+
+        input,
+        textarea {
+            font: inherit;
+            padding: .75rem;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--ink);
+            margin-bottom: var(--s);
+        }
+
+
+        /* ========================================
+           7. FOOTER
+        ======================================== */
+
+        footer {
+            padding: var(--m) 1.5rem;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        footer a {
+            margin-right: var(--s);
+            text-decoration: underline;
+        }
+
+
+        /* ========================================
+           8. TABLET RESPONSIVE STYLES
+        ======================================== */
+
+        @media (min-width: 768px) {
+
+            nav,
+            .js nav {
+                display: block;
+                width: auto;
+                order: 0;
+            }
+
+            nav ul {
+                display: flex;
+            }
+
+            #menu {
+                display: none;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .social {
+                grid-template-columns: repeat(3, auto);
+                justify-content: start;
+            }
+        }
+
+
+        /* ========================================
+           9. DESKTOP RESPONSIVE STYLES
+        ======================================== */
+
+        @media (min-width: 1024px) {
+
+            .hero {
+                grid-template-columns: 30% 1fr;
+                min-height: 100vh;
+            }
+
+            header {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                padding: 2.5rem 5%;
+            }
+
+            .logo {
+                color: #fff;
+            }
+
+            .portrait {
+                align-content: center;
+                padding-top: 8rem;
+            }
+
+            .portrait img {
+                width: 25vw;
+                max-width: 25rem;
+                transform: translateX(20%);
+            }
+
+            .intro {
+                padding: 10rem 5% var(--l) 10%;
+            }
+
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================
+         HEADER
+    ======================================== -->
+
+    <header>
+
+        <a class="logo" href="#inicio">
+            DMT · David Morales Teloxa
+        </a>
+
+        <button
+            id="menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav"
+        >
+            Menu
+        </button>
+
+        <nav id="nav" aria-label="Main">
+            <ul>
+                <li><a href="#inicio">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#tech-stack">Tech Stack</a></li>
+                <li><a href="#about-me">About Me</a></li>
+            </ul>
+        </nav>
+
+        <a class="btn primary" href="#contacto">
+            Contact Me
+        </a>
+
+        <button
+            id="theme"
+            type="button"
+            aria-pressed="false"
+            aria-label="Dark mode"
+        >
+            ☾
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- ================ HERO ================ -->
+
+        <section class="hero" id="inicio" aria-labelledby="titulo">
+
+            <div class="portrait">
+                <img
+                    src="material/Photo-AbMe.PNG"
+                    alt="David Morales Teloxa"
+                    width="300"
+                    height="400"
+                >
+            </div>
+
+            <div class="intro">
+
+                <p class="hello">Hello, I'm</p>
+
+                <h1 id="titulo">
+                    David
+                    <span>Morales Teloxa</span>
+                </h1>
+
+                <p class="role">Fullstack Developer · React & Node.js</p>
+
+                <p>
+                    I build fast, scalable web apps from database to UI —
+                    and I care about the parts most people skip.
+                </p>
+
+                <div class="actions">
+
+                    <!-- Open the CV PDF in a new tab -->
+                    <a
+                        class="btn primary"
+                        href="material/DavidMoralesCV-ENG.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View CV
+                    </a>
+
+                    <a class="btn" href="#proyectos">
+                        View Projects
+                    </a>
+
+                </div>
+
+
+                <!-- Social media links -->
+
+                <ul class="social">
+
+                    <li>
+                        <a
+                            href="https://github.com/teloxa"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span aria-hidden="true">GH</span>
+
+                            <div>
+                                <strong>GitHub</strong>
+                                <small>/teloxa</small>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://www.linkedin.com/in/david-morales-teloxa/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span aria-hidden="true">in</span>
+
+                            <div>
+                                <strong>LinkedIn</strong>
+                                <small>/david-morales-teloxa</small>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://x.com/Teloxa_"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span aria-hidden="true">X</span>
+
+                            <div>
+                                <strong>Twitter</strong>
+                                <small>/Teloxa_</small>
+                            </div>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             PROJECTS
+        ======================================== -->
+
+        <section class="block" id="proyectos">
+
+            <h2>Projects</h2>
+
+            <article>
+
+                <h3>This Portfolio</h3>
+
+                <p>
+                    Responsive page with semantic HTML, CSS variables,
+                    dark mode, and minimal JavaScript.
+                </p>
+
+                <p>
+                    <a
+                        class="btn"
+                        href="https://github.com/teloxa"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View My GitHub
+                    </a>
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- ========================================
+             SERVICES
+        ======================================== -->
+
+        <section class="block" id="servicios">
+
+            <h2>Services</h2>
+
+            <div class="grid">
+
+                <article>
+                    <span aria-hidden="true">▣</span>
+                    <h3>Web Design</h3>
+                    <p>Modern, responsive websites focused on experience.</p>
+                </article>
+
+                <article>
+                    <span aria-hidden="true">✒</span>
+                    <h3>Visual Design</h3>
+                    <p>Visual identity, branding, and social media design.</p>
+                </article>
+
+                <article>
+                    <span aria-hidden="true">◱</span>
+                    <h3>UI/UX Design</h3>
+                    <p>Intuitive interfaces focused on the user and conversion.</p>
+                </article>
+
+                <article>
+                    <span aria-hidden="true">&lt;/&gt;</span>
+                    <h3>Development</h3>
+                    <p>Web solutions built with modern, efficient technologies.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             CONTACT
+        ======================================== -->
+<!-- 
+        <section class="block" id="contacto">
+
+            <h2>Contact</h2>
+
+            <form id="form">
+
+                <label for="nombre">Name</label>
+
+                <input
+                    id="nombre"
+                    name="nombre"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="mensaje">Message</label>
+
+                <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows="5"
+                    minlength="10"
+                    required
+                ></textarea>
+
+                <button class="primary" type="submit">
+                    Send Message
+                </button>
+
+                <p id="estado" role="status">
+                    Your message will be prepared in your email application.
+                    You can contact me at moralesdvd03@hotmail.com.
+                </p>
+
+            </form>
+
+        </section> -->
+
+    </main>
+
+
+        <!-- ========================================
+             ABOUT ME
+        ======================================== -->
+
+        <section class="block" id="sobre-mi">
+
+            <h2>About Me</h2>
+
+            <p>
+                I combine visual design and web development, caring for
+                both a brand's identity and how its website adapts to every screen.
+            </p>
+
+        </section>
+
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+
+    <footer>
+
+        <p>© 2026 David Morales Teloxa. All rights reserved.</p>
+
+        <p>
+            <a href="#inicio">Back to Top</a>
+        </p>
+
+        <p>
+            Privacy notice: this site does not store form data.
+            Google Fonts receives your IP address when loading the typography.
+        </p>
+
+    </footer>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+
+    <script>
+
+        // DOM helper: retrieve elements by ID
+        const $ = id => document.getElementById(id);
+
+        // Enable JavaScript-dependent navigation styles
+        document.documentElement.classList.add('js');
+
+
+        // ========================================
+        // MOBILE NAVIGATION
+        // ========================================
+
+        $('menu').onclick = () => {
+            $('menu').setAttribute(
+                'aria-expanded',
+                $('nav').classList.toggle('open')
+            );
+        };
+
+        // Close navigation after selecting a link
+        $('nav').onclick = e => {
+            if (e.target.closest('a')) {
+                $('nav').classList.remove('open');
+                $('menu').setAttribute('aria-expanded', 'false');
+            }
+        };
+
+
+        // ========================================
+        // THEME MANAGEMENT
+        // ========================================
+
+        const themeButton = $('theme');
+
+        const systemTheme = window.matchMedia(
+            '(prefers-color-scheme: light)'
+        );
+
+        // Track whether the visitor manually changed the theme
+        let manualThemeOverride = false;
+
+        // Apply the selected theme and update accessibility state
+        const applyTheme = isDark => {
+            document.documentElement.classList.toggle('dark', isDark);
+
+            themeButton.setAttribute(
+                'aria-pressed',
+                String(isDark)
+            );
+        };
+
+        // Initialize theme according to operating system preferences
+        applyTheme(systemTheme.matches);
+
+        // Update automatically when the system preference changes
+        systemTheme.addEventListener('change', event => {
+            if (!manualThemeOverride) {
+                applyTheme(event.matches);
+            }
+        });
+
+        // Allow visitors to manually switch between themes
+        themeButton.onclick = () => {
+            manualThemeOverride = true;
+
+            applyTheme(
+                !document.documentElement.classList.contains('dark')
+            );
+        };
+
+
+        // ========================================
+        // CONTACT FORM
+        // ========================================
+
+        $('form').onsubmit = e => {
+            e.preventDefault();
+
+            const name = $('nombre').value.trim();
+            const message = $('mensaje').value.trim();
+
+            const recipient = 'moralesdvd03@hotmail.com';
+
+            const subject = 'Portfolio contact';
+
+            const body = `
+Hello David,
+
+My name is ${name}.
+
+${message}
+
+Best regards,
+${name}
+            `.trim();
+
+            // Build the email URL with encoded subject and message
+            const mailtoURL =
+                `mailto:${recipient}` +
+                `?subject=${encodeURIComponent(subject)}` +
+                `&body=${encodeURIComponent(body)}`;
+
+            $('estado').textContent =
+                'Opening your email application...';
+
+            // Open the visitor's default email application
+            window.location.href = mailtoURL;
+        };
+
+    </script>
+
+</body>
+</html>
