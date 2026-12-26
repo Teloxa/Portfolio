@@ -43,18 +43,21 @@ document.body.insertAdjacentHTML('beforeend', `
             <button type="button" class="round prev" aria-label="Previous image" data-es="Imagen anterior">‹</button>
             <button type="button" class="round next" aria-label="Next image" data-es="Imagen siguiente">›</button>
         </div>
+        <p class="counter" aria-live="polite"></p>
         <article class="card info"></article>
     </dialog>`);
 
 const viewer = document.querySelector('.viewer');
 const stage = viewer.querySelector('.stage');
 let current = 0;
+let count = 0; // real images, without the copies used for looping
 
 // Each slide's look depends only on its distance from the current one
 const show = i => {
     const slides = [...stage.children];
     const total = slides.length;
     current = (i + total) % total; // after the last comes the first
+    viewer.querySelector('.counter').textContent = `${current % count + 1} / ${count}`;
     slides.forEach((el, n) => {
         let d = (n - current + total) % total;
         if (d > total / 2) d -= total; // take the shortest way around
@@ -72,6 +75,7 @@ $('project-grid').onclick = e => {
     const project = projects[cover.dataset.id];
     const { name, images = Array(5).fill('') } = project;
     let list = images.length ? images : [''];
+    count = list.length;
     while (list.length < 4) list = list.concat(list); // a seamless loop needs 4+ slides
     viewer.querySelector('.info').innerHTML = details(project, s => (lang === 'es' && es[s]) || s);
     stage.innerHTML = list.map((src, i) => src
