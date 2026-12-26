@@ -71,19 +71,10 @@
         /* 6. Projects (draft) */
         .notice { border: 1px dashed var(--line); border-radius: 12px; padding: var(--s); margin-bottom: var(--m); color: var(--muted); }
         .projects { display: grid; gap: 1.5rem; margin-bottom: var(--m); }
-        .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: var(--s); }
-        .thumb { aspect-ratio: 16 / 6; border: 1px dashed var(--line); border-radius: 10px; margin-bottom: var(--s); }
-        .bar { height: .7rem; border-radius: 99px; background: var(--line); margin-bottom: .7rem; }
-        .bar:nth-of-type(2) { width: 65%; height: 1rem; }
-        .bar:nth-of-type(4) { width: 80%; }
+        .card { display: flex; flex-direction: column; gap: .75rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: var(--s); }
         .tags { display: flex; flex-wrap: wrap; gap: .5rem; }
         .tags li { font: .7rem var(--font); text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: .2rem .7rem; }
 
-        .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
-        .links { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
-        .links .btn { display: inline-flex; align-items: center; justify-content: center; height: 2rem; padding: 0 .8rem; font-size: .8rem; border-radius: 99px; }
-        .links .icon { width: 2rem; padding: 0; }
-        .icon svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
         .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
 
         /* 7. Tech stack */
@@ -143,6 +134,39 @@
             .intro { padding: 10rem 5% var(--l) 10%; }
             .grid { grid-template-columns: repeat(4, 1fr); }
         }
+
+        /* Project popup */
+        .cover { position: relative; width: calc(100% + 2 * var(--s)); margin: calc(-1 * var(--s)) calc(-1 * var(--s)) 0; aspect-ratio: 16 / 9; flex-shrink: 0; padding: 0; border: 0; border-radius: 13px 13px 0 0; background: #9995; overflow: hidden; }
+        .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .card .tags li { font-family: ui-monospace, monospace; text-transform: none; font-weight: 600; border: 0; border-radius: 6px; background: #9992; padding: .3rem .6rem; }
+        .links { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; border-top: 1px solid var(--line); padding-top: .9rem; margin-top: auto; }
+        .links .btn { display: inline-flex; align-items: center; justify-content: center; height: 2rem; padding: 0 .8rem; font-size: .8rem; border-radius: 99px; }
+        .links .icon { width: 2rem; padding: 0; }
+        .icon svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+        .viewer { width: 100%; max-width: 100%; max-height: 100%; padding: 3.5rem 0 1rem; border: 0; background: transparent; overflow: hidden auto; }
+        .viewer::backdrop { background: #000c; }
+        /* Open and close: fade + zoom */
+        .viewer, .viewer::backdrop { opacity: 0; transition: opacity .35s ease, transform .35s ease, overlay .35s allow-discrete, display .35s allow-discrete; }
+        .viewer { transform: scale(.85); }
+        .viewer[open] { opacity: 1; transform: scale(1); }
+        .viewer[open]::backdrop { opacity: 1; }
+        @starting-style {
+            .viewer[open] { opacity: 0; transform: scale(.85); }
+            .viewer[open]::backdrop { opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) { .viewer, .viewer::backdrop { transition: none; } }
+        .stage { display: grid; justify-items: center; touch-action: pan-y; user-select: none; }
+        .stage > * { grid-area: 1 / 1; width: var(--w); aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); box-shadow: 0 10px 30px #0006; cursor: pointer; transition: transform .35s, opacity .35s; }
+        .stage > div { display: grid; place-items: center; font-size: 2rem; }
+        .frame { position: relative; --w: min(68vw, 75vh, 800px); --gap: .75rem; }
+        .info { width: min(92vw, 600px); margin: 1rem auto 0; color: var(--ink); }
+        .viewer .round { position: absolute; z-index: 20; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 50%; }
+        .viewer .close { top: .5rem; right: 1rem; }
+        .viewer .prev, .viewer .next { top: calc(50% - 1.25rem); }
+        .viewer .prev { left: max(.5rem, calc(50% - var(--w) / 2 - 2.5rem - var(--gap))); }
+        .viewer .next { right: max(.5rem, calc(50% - var(--w) / 2 - 2.5rem - var(--gap))); }
+        .viewer .round:disabled { opacity: .35; cursor: default; }
+        @media (prefers-reduced-motion: reduce) { .stage > * { transition: none; } }
     </style>
 </head>
 <body>
@@ -187,7 +211,6 @@
             <p class="kicker">02 — PROJECTS</p>
             <h2>Selected Work</h2>
             <p class="lead">A curated collection of projects that showcase my approach to building scalable, polished applications.</p>
-            <p class="notice"><strong>Draft / visual sketch.</strong> Project images and details are hidden while this layout is being updated.</p>
             <div class="projects" id="project-grid"></div>
             <!-- <article class="card">
                 <h3>This Portfolio</h3>
@@ -214,7 +237,7 @@
                     <p class="muted">Currently open to freelance opportunities and collaborations. Let's build something remarkable together.</p>
                     <ul class="stats">
                         <li><strong>1+</strong>Years Experience</li>
-                        <li><strong>5+</strong>Projects Shipped</li>
+                        <li><strong>3+</strong>Projects Shipped</li>
                         <li><strong>∞</strong>Curiosity</li>
                     </ul>
                 </div>
