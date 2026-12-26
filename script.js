@@ -4,9 +4,11 @@ document.documentElement.classList.add('js');
 // Data-driven rendering: edit the data, not the markup
 // Paste each URL between the quotes; an empty one leaves the button disabled
 const projects = [
-    { tags: ['React', 'TypeScript', 'D3.js'], demo: '', repo: '' },
-    { tags: ['Next.js', 'Prisma', 'PostgreSQL'], demo: '', repo: '' },
-    { tags: ['Coming soon'], demo: '', repo: '' },
+    { tags: ['React', 'TypeScript', 'Node.js', 'prisma','Supabase'], demo: '', repo: 'https://github.com/Teloxa/jl-tours-platform' },
+    { tags: ['React', 'TypeScript', 'Tailwind CSS', 'ESLint', 'Node.js'], demo: '', repo: 'https://github.com/Teloxa/habit-tracker' },
+    { tags: ['React', 'TypeScript', 'Node.js'], demo: '', repo: 'https://github.com/Teloxa/MindTrack' },
+    { tags: ['html, css, javascript', 'Node.js'], demo: '', repo: 'https://github.com/Teloxa/node-product_scraper' },
+    { tags: ['Vue.js', 'node.js', 'JavaScript', 'firebase'], demo: '', repo: 'https://github.com/Teloxa/StockFlow' },
     { tags: ['Coming soon'], demo: '', repo: '' }
 ];
 
