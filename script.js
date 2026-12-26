@@ -33,7 +33,7 @@ $('project-grid').innerHTML = projects.map(({ tags, demo, repo }) => `
 const stack = {
     Languages: [['JavaScript', 'javascript'], ['Python', 'python'], ['TypeScript', 'typescript'], ['C++', 'cplusplus']],
     Frontend: [['React', 'react'], ['Vue', 'vuejs'], ['Tailwind CSS', 'tailwindcss'], ['HTML', 'html5'], ['CSS', 'css3'], ['Figma', 'figma']],
-    'Backend & Tools': [['Node.js', 'nodejs'], ['AWS', 'aws'], ['Docker', 'docker'], ['MySQL', 'mysql'], ['MongoDB', 'mongodb'], ['PostgreSQL', 'postgresql'], ['Postman', 'postman'], ['Git', 'git'], ['GitHub', 'github']]
+    'Backend & Tools': [['Node.js', 'nodejs'], ['AWS', 'aws'], ['Docker', 'docker'], ['MySQL', 'mysql'], ['Postman', 'postman'], ['Supbase', 'supabase'], ['Git', 'git'], ['GitHub', 'github']]
 };
 
 const CDN = 'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons';
@@ -55,11 +55,33 @@ $('nav').onclick = e => {
     }
 };
 
-// Floating navbar: toggled after scrolling past 80px
+
+// Floating navbar: the current bar slides out, then the other one slides in
 const header = document.querySelector('header');
-const onScroll = () => header.classList.toggle('floating', window.scrollY > 80);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// transform (not translate) so the CSS centering of the pill is preserved
+const hidden = { opacity: 0, transform: 'translateY(-100%)' };
+const shown = { opacity: 1, transform: 'translateY(0)' };
+const isPastTop = () => window.scrollY > 80; // scroll threshold
+let switching = false;
+
+const onScroll = async () => {
+    const floating = isPastTop();
+    if (switching || floating === header.classList.contains('floating')) return;
+    if (reducedMotion.matches) return void header.classList.toggle('floating', floating);
+
+    switching = true;
+    const exit = header.animate([shown, hidden], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+    await exit.finished;
+    header.classList.toggle('floating', isPastTop()); // swap while invisible
+    exit.cancel();
+    await header.animate([hidden, shown], { duration: 280, easing: 'ease-out' }).finished;
+    switching = false;
+    onScroll(); // the user may have scrolled back meanwhile
+};
+
+header.classList.toggle('floating', isPastTop()); // initial state, no animation
 window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
 
 // Translation dictionary: English text -> Spanish
 const es = {
@@ -118,3 +140,4 @@ const setLang = next => {
 
 $('lang').onclick = () => setLang(lang === 'en' ? 'es' : 'en');
 try { if (localStorage.getItem('lang') === 'es') setLang('es'); } catch {}
+

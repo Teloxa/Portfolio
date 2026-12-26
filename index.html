@@ -44,7 +44,7 @@
         /* 4. Hero */
         .hero { display: grid; }
         .portrait { background: linear-gradient(160deg, #1d4ed8, #0b2a6f); padding: var(--l) var(--m); display: grid; justify-items: center; }
-        .portrait img { width: min(100%, 24rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid #ffffff; outline: 1px solid #93c5fd; outline-offset: 2rem; }
+        .portrait img { width: min(100%, 26rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid #ffffff; outline: 1px solid #93c5fd; outline-offset: 2rem; }
         .intro { padding: var(--l) 1.5rem; }
         .hello { color: var(--accent); font-weight: 800; }
         h1 { font-size: clamp(4rem, 11vw, 7.5rem); line-height: .95; letter-spacing: -.04em; margin: var(--s) 0; }
@@ -120,17 +120,13 @@
             backdrop-filter: blur(12px);
             border: 1px solid var(--line); border-radius: 20px;
             box-shadow: 0 12px 30px rgb(11 42 111 / .18);
-            animation: drop .25s ease-out;
         }
         .js .floating .logo { color: var(--ink); }
         .floating .btn, .floating button { padding: .5rem .85rem; border-radius: 99px; font-size: .85rem; }
-        @keyframes drop { from { opacity: 0; translate: 0 -1rem; } }
-        @media (prefers-reduced-motion: reduce) { .js header.floating { animation: none; } }
 
         @media (min-width: 768px) {
-            .js header.floating { left: 50%; right: auto; translate: -50% 0; width: max-content; flex-wrap: nowrap; border-radius: 99px; animation-name: fade; }
+            .js header.floating { left: 50%; right: auto; translate: -50% 0; width: max-content; flex-wrap: nowrap; border-radius: 99px; }
             .floating .logo { display: none; }
-            @keyframes fade { from { opacity: 0; } }
             nav, .js nav { display: block; width: auto; order: 0; }
             nav ul { display: flex; }
             #menu { display: none; }
